@@ -9,6 +9,7 @@ import os
 
 from langchain_anthropic import ChatAnthropic
 from langchain_core.language_models.chat_models import BaseChatModel
+from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_groq import ChatGroq
 from langchain_openai import ChatOpenAI
 
@@ -28,6 +29,7 @@ def get_llm() -> BaseChatModel:
       - anthropic  → ChatAnthropic (ANTHROPIC_API_KEY)
       - openai     → ChatOpenAI (OPENAI_API_KEY)
       - groq       → ChatGroq (GROQ_API_KEY)
+      - google     → ChatGoogleGenerativeAI (GEMINI_API_KEY; same env var as Google’s docs)
       - local      → ChatOpenAI with base_url for Ollama (no API key)
 
     Returns:
@@ -49,8 +51,14 @@ def get_llm() -> BaseChatModel:
         )
     if provider == "groq":
         return ChatGroq(
-            model=os.environ.get("GROQ_MODEL", "llama-3.1-8b-instant"),
+            model=os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile"),
             api_key=get_api_key("groq"),
+            temperature=0,
+        )
+    if provider == "google":
+        return ChatGoogleGenerativeAI(
+            model=os.environ.get("GEMINI_MODEL", "gemini-2.0-flash"),
+            google_api_key=get_api_key("google"),
             temperature=0,
         )
     if provider == "local":
@@ -64,5 +72,5 @@ def get_llm() -> BaseChatModel:
         )
 
     raise ValueError(
-        f"Unknown LLM_PROVIDER '{provider}'. Use: anthropic, openai, groq, or local."
+        f"Unknown LLM_PROVIDER '{provider}'. Use: anthropic, openai, groq, google, or local."
     )

@@ -26,6 +26,8 @@ from typing_extensions import TypedDict
 # State definition
 # ---------------------------------------------------------------------------
 
+MAX_TOOL_ROUNDS = 5  # safety net: stop after this many agent→tool loops
+
 class AgentState(TypedDict):
     # add_messages is a LangGraph reducer: new messages are appended,
     # not replaced. This keeps the full conversation history in state.
@@ -59,9 +61,16 @@ def build_graph(llm: BaseChatModel, tools: list[BaseTool]) -> StateGraph:
         return {"messages": [response]}
 
     def should_continue(state: AgentState) -> str:
-        """Route: if the last message has tool calls, go to tools; else end."""
+        """Route: if the last message has tool calls, go to tools; else end.
+        Stops after MAX_TOOL_ROUNDS to prevent infinite loops from weaker models."""
         last = state["messages"][-1]
         if hasattr(last, "tool_calls") and last.tool_calls:
+            tool_rounds = sum(
+                1 for m in state["messages"]
+                if hasattr(m, "tool_calls") and m.tool_calls
+            )
+            if tool_rounds >= MAX_TOOL_ROUNDS:
+                return END
             return "tools"
         return END
 

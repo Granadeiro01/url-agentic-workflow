@@ -23,7 +23,7 @@ def main() -> None:
 
     # 2. Validate API key for the chosen provider (openai/anthropic need a key; local does not)
     provider = get_llm_provider()
-    if provider in ("openai", "anthropic", "groq"):
+    if provider in ("openai", "anthropic", "groq", "google"):
         require_keys([provider])
 
     # 3. Get the user's prompt (CLI arg or default)

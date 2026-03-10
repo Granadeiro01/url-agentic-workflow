@@ -19,6 +19,7 @@ _KEY_MAP: dict[str, str] = {
     "openai": "OPENAI_API_KEY",
     "anthropic": "ANTHROPIC_API_KEY",
     "groq": "GROQ_API_KEY",
+    "google": "GEMINI_API_KEY",  # Google docs use GEMINI_API_KEY; we match that
     # Future MCP integrations:
     # "jira": "MCP_JIRA_TOKEN",
     # "obsidian": "MCP_OBSIDIAN_VAULT_PATH",
