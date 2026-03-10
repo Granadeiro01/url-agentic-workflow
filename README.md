@@ -7,7 +7,7 @@ A multi-layer agentic workflow built with LangGraph and Python.
 | Phase | What it does | File |
 |-------|-------------|------|
 | 1 | Single agent + tools | `src/graph.py` |
-| 2 | Writer → Critic (with revision loop) | `src/graph_two_agents.py` *(coming)* |
+| 2 | Writer → Critic (with revision loop) | `src/graph_two_agents.py` |
 | 3 | Orchestrator + Writer + Critic + Executor | `src/graph_orchestrated.py` *(coming)* |
 
 ## Setup
@@ -30,22 +30,34 @@ python main.py
 python main.py "What time is it right now?"
 ```
 
+## Running Phase 2 (Writer → Critic)
+
+```bash
+python run_phase2.py "Summarize the key benefits of agentic workflows"
+```
+
+The Writer drafts a summary; the Critic reviews it (strict: clarity, accuracy, structure, tone, completeness, conciseness). If the Critic says REVISE, the Writer rewrites (up to 2 revisions). The final approved draft is printed.
+
 ## Project layout
 
 ```
 .
 ├── config/
-│   ├── env.py          # Load .env, get_api_key(), require_keys()
-│   └── llm.py          # get_llm() – build chat model from LLM_PROVIDER (anthropic/openai/local)
+│   ├── env.py              # Load .env, get_api_key(), require_keys()
+│   └── llm.py              # get_llm() – build chat model from LLM_PROVIDER
 ├── src/
-│   ├── graph.py        # Phase 1: build_graph(), run()
+│   ├── agents.py           # Reusable make_agent_node() factory (used by all graphs)
+│   ├── prompts.py          # Centralized prompt registry (WRITER_PROMPT, CRITIC_PROMPT, …)
+│   ├── graph.py            # Phase 1: single agent + tools
+│   ├── graph_two_agents.py # Phase 2: Writer → Critic with revision loop
 │   └── tools/
-│       ├── __init__.py # get_tools() – collects all tools for the agent
+│       ├── __init__.py     # get_tools() – collects all tools for the agent
 │       ├── time_tool.py
 │       └── search_tool.py
-├── main.py             # Entrypoint: load config, build graph, run
-├── .env.example        # Template for .env (safe to commit)
-├── .env                # Your real secrets (gitignored – never commit)
+├── main.py                 # Phase 1 entrypoint
+├── run_phase2.py           # Phase 2 entrypoint
+├── .env.example
+├── .env                    # Your real secrets (gitignored)
 └── requirements.txt
 ```
 
