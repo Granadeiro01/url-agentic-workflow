@@ -5,3 +5,7 @@ langchain-groq
 langchain-google-genai
 langchain-core
 python-dotenv
+httpx
+mcp[cli]
+tavily-python
+pyyaml

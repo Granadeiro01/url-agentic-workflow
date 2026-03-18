@@ -22,6 +22,9 @@ env/
 .vscode/
 .idea/
 
+# URL workflow collected data (SQLite)
+data/
+
 # OS
 .DS_Store
 Thumbs.db

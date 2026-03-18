@@ -1,0 +1,58 @@
+name: CAC 40 2017 Cyberattacks
+description: |
+  Relevant URLs about cyberattacks on French firms in the CAC 40.
+  Time scope: disclosure, report date, or attack date in 2017.
+
+# General run-level thresholds
+n_min: 5          # minimum persisted URLs for a "good enough" run
+threshold: 3      # min LLM score (1-5) when the evaluator was used
+
+# Task-specific constraints
+required_keywords:
+  - cyber
+  - attack
+  - breach
+  - ransomware
+  - incident
+  - compromise
+  - hack
+  - data leak
+
+keyword_match: any   # "any" = at least one keyword per URL, "all" = every keyword
+
+allowed_years:
+  - 2017
+
+forbidden_years_only: true  # fail a URL if its snippet contains only non-2017 years and no 2017
+
+entity_terms:
+  - CAC 40
+  - French
+  - Total
+  - BNP Paribas
+  - AXA
+  - Sanofi
+  - LVMH
+  - EDF
+  - Allianz
+  - Crédit Agricole
+  - Société Générale
+  - Orange
+  - Airbus
+  - Renault
+  - Peugeot
+  - Safran
+  - Vivendi
+  - Engie
+  - Schneider Electric
+  - Veolia
+
+# Optional: reject clearly off-topic results
+blocklist:
+  - fiction
+  - movie
+  - trailer
+  - novel
+
+# Optional: require results from at least this many distinct domains
+domain_diversity_min: 2

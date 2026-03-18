@@ -2,7 +2,7 @@
 config/env.py
 
 Single place for loading environment variables.
-Call load_env() once at startup (done in main.py).
+Call load_env() once at startup (e.g. in run_url_workflow.py).
 Use get_api_key(provider) to retrieve any key by name.
 Use require_keys(providers) to validate required keys early.
 """
@@ -20,6 +20,7 @@ _KEY_MAP: dict[str, str] = {
     "anthropic": "ANTHROPIC_API_KEY",
     "groq": "GROQ_API_KEY",
     "google": "GEMINI_API_KEY",  # Google docs use GEMINI_API_KEY; we match that
+    "tavily": "TAVILY_API_KEY",
     # Future MCP integrations:
     # "jira": "MCP_JIRA_TOKEN",
     # "obsidian": "MCP_OBSIDIAN_VAULT_PATH",

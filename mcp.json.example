@@ -1,0 +1,30 @@
+{
+  "mcpServers": {
+    "tavily": {
+      "command": "/absolute/path/to/your/.venv/bin/python",
+      "args": ["-m", "tavily_mcp"],
+      "cwd": "/absolute/path/to/Agentic Orchestration",
+      "env": {}
+    },
+    "obsidian-vault": {
+      "command": "/absolute/path/to/your/.venv/bin/python",
+      "args": ["-m", "obsidian_mcp"],
+      "cwd": "/absolute/path/to/Agentic Orchestration",
+      "env": {
+        "OBSIDIAN_API_URL": "http://127.0.0.1:27123",
+        "OBSIDIAN_API_KEY": "your-api-key-from-obsidian-settings",
+        "OBSIDIAN_TOOLS_ENABLED": "list_notes,read_note,search_vault"
+      }
+    },
+    "jira": {
+      "command": "/absolute/path/to/your/.venv/bin/python",
+      "args": ["-m", "jira_mcp"],
+      "cwd": "/absolute/path/to/Agentic Orchestration",
+      "env": {
+        "ATLASSIAN_SITE_NAME": "researchprojects",
+        "ATLASSIAN_USER_EMAIL": "your@email.com",
+        "ATLASSIAN_API_TOKEN": "your-api-token"
+      }
+    }
+  }
+}
